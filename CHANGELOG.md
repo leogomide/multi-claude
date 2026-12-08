@@ -1,6 +1,10 @@
 ## Changelog
 
-### v2.4.0 (current)
+### v2.4.1 (current)
+
+- **fix:** the status line context bar showed tokens left that did not match its percentage — since Claude Code v2.1.336 the percentage counts against the auto-compact window (like `/context`), and the tokens left now use that same window
+
+### v2.4.0
 
 - **feat:** new Anthropic (setup-token) provider — run `claude setup-token` (Pro, Max, Team or Enterprise plan), paste the token and mclaude sends it as `CLAUDE_CODE_OAUTH_TOKEN`; Claude Code picks the model itself (`/model`) and the default installation works too
 - **feat:** launching with `--bare` on a provider authenticated through `CLAUDE_CODE_OAUTH_TOKEN` now prints a warning, since bare mode ignores the token
