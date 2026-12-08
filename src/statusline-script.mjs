@@ -256,8 +256,9 @@ process.stdin.on("end", () => {
 		const totalIn = d.context_window?.total_input_tokens || 0;
 		const totalOut = d.context_window?.total_output_tokens || 0;
 		const ctxSize = d.context_window?.context_window_size || 200000;
-		const pct = Math.floor(d.context_window?.used_percentage || 0);
-		const remPct = Math.floor(d.context_window?.remaining_percentage || 0);
+		const usedPctRaw = d.context_window?.used_percentage || 0;
+		const pct = Math.floor(usedPctRaw);
+		const remPct = Math.floor(d.context_window?.remaining_percentage ?? 100 - usedPctRaw);
 		const curIn = d.context_window?.current_usage?.input_tokens || 0;
 		const curOut = d.context_window?.current_usage?.output_tokens || 0;
 		const cacheCreate = d.context_window?.current_usage?.cache_creation_input_tokens || 0;
@@ -313,7 +314,14 @@ process.stdin.on("end", () => {
 						: "";
 		const ctxTokens = curIn + cacheCreate + cacheRead;
 		const cachedTokens = cacheCreate + cacheRead;
-		const remaining = Math.floor((ctxSize * remPct) / 100);
+		// Since Claude Code v2.1.336, used_percentage is relative to the auto-compact window
+		// (same as /context), not to context_window_size. That window is not exposed, so it is
+		// derived from the tokens in context; on older versions this yields context_window_size.
+		const pctWindow =
+			usedPctRaw > 0 && ctxTokens > 0
+				? Math.min(ctxSize, Math.round((ctxTokens * 100) / usedPctRaw))
+				: ctxSize;
+		const remaining = Math.max(0, pctWindow - ctxTokens);
 		// -- Git display parts --
 		let gitPart = "";
 		if (wtName) {
