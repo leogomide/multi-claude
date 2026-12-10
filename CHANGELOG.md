@@ -1,6 +1,12 @@
 ## Changelog
 
-### v2.4.1 (current)
+### v2.5.0 (current)
+
+- **feat:** the status line can now be installed into a Claude Code installation — in Manage installations, pick an installation and choose "Install status line"; it is written to that installation's `settings.json` and shows up even when Claude Code is started without mclaude (it can be removed the same way)
+- **feat:** the default installation (`~/.claude`) is now listed in Manage installations, so the status line can be installed there too
+- **feat:** an installed status line follows the template and language chosen in mclaude's settings
+
+### v2.4.1
 
 - **fix:** the status line context bar showed tokens left that did not match its percentage — since Claude Code v2.1.336 the percentage counts against the auto-compact window (like `/context`), and the tokens left now use that same window
 
