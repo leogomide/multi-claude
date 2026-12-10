@@ -1,7 +1,10 @@
+import { dirname } from "node:path";
 import React, { useEffect, useMemo, useState } from "react";
 import { getInstallationPath, loadConfig } from "../../config.ts";
 import { useTranslation } from "../../i18n/context.tsx";
 import type { Installation } from "../../schema.ts";
+import { DEFAULT_INSTALLATION_ID } from "../../schema.ts";
+import { getClaudeSettingsPath } from "../../statusline.ts";
 import type { GroupedSelectItem } from "../common/GroupedSelect.tsx";
 import { GroupedSelect } from "../common/GroupedSelect.tsx";
 import { StatusMessage } from "../common/StatusMessage.tsx";
@@ -37,25 +40,21 @@ export function ManageInstallationsPage({
 	}, []);
 
 	const groups = useMemo(() => {
-		const installationItems: GroupedSelectItem[] = installations.map((inst) => ({
-			label: inst.name,
-			value: `installation:${inst.id}`,
-			icon: "📁",
-		}));
+		// The default ~/.claude entry is always listed (status line install only).
+		const installationItems: GroupedSelectItem[] = [
+			{
+				label: t("installations.defaultName"),
+				value: `installation:${DEFAULT_INSTALLATION_ID}`,
+				icon: "🏠",
+			},
+			...installations.map((inst) => ({
+				label: inst.name,
+				value: `installation:${inst.id}`,
+				icon: "📁",
+			})),
+		];
 
-		const installationGroup =
-			installationItems.length > 0
-				? { label: t("installations.title"), items: installationItems }
-				: {
-						label: t("installations.title"),
-						items: [
-							{
-								label: t("installations.noInstallations"),
-								value: "__no-installations__",
-								icon: "💤",
-							},
-						],
-					};
+		const installationGroup = { label: t("installations.title"), items: installationItems };
 
 		const actionsGroup = {
 			label: t("mainMenu.options"),
@@ -69,14 +68,16 @@ export function ManageInstallationsPage({
 	}, [installations, t]);
 
 	const handleSelect = (item: GroupedSelectItem) => {
-		if (item.value === "__no-installations__") return;
 		if (item.value.startsWith("installation:")) {
 			const installationId = item.value.replace("installation:", "");
 			const installation = installations.find((i) => i.id === installationId);
 			onSelect({
 				type: "select-installation",
 				installationId,
-				installationName: installation?.name ?? "",
+				installationName:
+					installationId === DEFAULT_INSTALLATION_ID
+						? t("installations.defaultName")
+						: (installation?.name ?? ""),
 			});
 		} else if (item.value === "add-installation") {
 			onSelect({ type: "add-installation" });
@@ -94,6 +95,13 @@ export function ManageInstallationsPage({
 
 		if (highlightedValue.startsWith("installation:")) {
 			const installationId = highlightedValue.replace("installation:", "");
+			if (installationId === DEFAULT_INSTALLATION_ID) {
+				const items: SidebarItem[] = [
+					{ label: t("sidebar.name"), value: t("installations.defaultName") },
+					{ label: t("sidebar.installationPath"), value: dirname(getClaudeSettingsPath()) },
+				];
+				return <Sidebar title={t("sidebar.installationInfo")} items={items} />;
+			}
 			const installation = installations.find((i) => i.id === installationId);
 			if (!installation) return null;
 			const items: SidebarItem[] = [

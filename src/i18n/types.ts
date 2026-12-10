@@ -257,6 +257,16 @@ export interface TranslationDictionary {
 		createForAnthropic: string;
 		editName: string;
 		back: string;
+		installStatusLine: string;
+		removeStatusLine: string;
+		statusLineInstalled: string;
+		statusLineRemoved: string;
+		statusLineConfirmOverwrite: string;
+		statusLineError: string;
+		statusLineStatus: string;
+		statusLineStateInstalled: string;
+		statusLineStateNone: string;
+		statusLineStateOther: string;
 	};
 	sidebar: {
 		providerInfo: string;

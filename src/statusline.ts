@@ -1,8 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { chmod, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CONFIG_DIR } from "./config.ts";
+import { CONFIG_DIR, getInstallationPath } from "./config.ts";
 import type { ConfiguredProvider } from "./schema.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -102,17 +103,86 @@ function statusLineRuntime(): string {
 	return process.versions.bun ? "bun" : "node";
 }
 
+function buildStatusLineSetting(scriptPath: string): Record<string, unknown> {
+	const normalizedPath = scriptPath.replace(/\\/g, "/");
+	return {
+		type: "command",
+		command: `${statusLineRuntime()} "${normalizedPath}"`,
+		padding: 0,
+	};
+}
+
+export type InstalledStatusLineState = "none" | "mclaude" | "other";
+
+/** settings.json of a Claude Code installation; no dirName means the default ~/.claude. */
+export function getClaudeSettingsPath(installationDirName?: string): string {
+	const dir = installationDirName
+		? getInstallationPath(installationDirName)
+		: join(homedir(), ".claude");
+	return join(dir, "settings.json");
+}
+
+/** Missing or empty file reads as {}; invalid JSON throws so it is never overwritten. */
+async function readClaudeSettings(settingsPath: string): Promise<Record<string, unknown>> {
+	let raw: string;
+	try {
+		raw = await readFile(settingsPath, "utf-8");
+	} catch (err) {
+		if ((err as NodeJS.ErrnoException).code === "ENOENT") return {};
+		throw err;
+	}
+	raw = raw.replace(/^﻿/, "");
+	if (!raw.trim()) return {};
+	const parsed: unknown = JSON.parse(raw);
+	if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+		throw new Error("settings.json is not a JSON object");
+	}
+	return parsed as Record<string, unknown>;
+}
+
+async function writeClaudeSettings(
+	settingsPath: string,
+	settings: Record<string, unknown>,
+): Promise<void> {
+	await mkdir(dirname(settingsPath), { recursive: true });
+	await writeFile(settingsPath, JSON.stringify(settings, null, 2) + "\n", "utf-8");
+}
+
+function isMclaudeStatusLine(value: unknown): boolean {
+	const command = (value as { command?: unknown } | null)?.command;
+	return typeof command === "string" && /[\\/]\.multi-claude[\\/]statusline\.mjs/.test(command);
+}
+
+export async function getInstalledStatusLineState(
+	settingsPath: string,
+): Promise<InstalledStatusLineState> {
+	const settings = await readClaudeSettings(settingsPath);
+	if (settings["statusLine"] == null) return "none";
+	return isMclaudeStatusLine(settings["statusLine"]) ? "mclaude" : "other";
+}
+
+/** Writes mclaude's status line into settings.json, keeping every other key. */
+export async function installStatusLine(settingsPath: string, scriptPath: string): Promise<void> {
+	const settings = await readClaudeSettings(settingsPath);
+	settings["statusLine"] = buildStatusLineSetting(scriptPath);
+	await writeClaudeSettings(settingsPath, settings);
+}
+
+/** Removes the status line only when it is mclaude's; returns whether it changed the file. */
+export async function uninstallStatusLine(settingsPath: string): Promise<boolean> {
+	const settings = await readClaudeSettings(settingsPath);
+	if (!isMclaudeStatusLine(settings["statusLine"])) return false;
+	delete settings["statusLine"];
+	await writeClaudeSettings(settingsPath, settings);
+	return true;
+}
+
 export function buildStatusLineSettingsJson(
 	scriptPath: string,
 	envVars?: Record<string, string>,
 ): string {
-	const normalizedPath = scriptPath.replace(/\\/g, "/");
 	const settings: Record<string, unknown> = {
-		statusLine: {
-			type: "command",
-			command: `${statusLineRuntime()} "${normalizedPath}"`,
-			padding: 0,
-		},
+		statusLine: buildStatusLineSetting(scriptPath),
 	};
 	if (envVars && Object.keys(envVars).length > 0) {
 		settings.env = envVars;

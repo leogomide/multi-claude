@@ -1,11 +1,31 @@
 #!/usr/bin/env node
 // mclaude status line script - auto-managed by mclaude
 import { execSync } from "child_process";
+import { readFileSync } from "fs";
+
+// Without the MCLAUDE_* vars the script was started by a status line installed
+// in a Claude Code settings.json (claude launched without mclaude): template
+// and language then come from the config.json that sits next to this script.
+function readSavedPrefs() {
+	if (process.env.MCLAUDE_STATUSLINE_TEMPLATE && process.env.MCLAUDE_LANG) return {};
+	try {
+		const cfg = JSON.parse(readFileSync(new URL("./config.json", import.meta.url), "utf-8"));
+		const template = cfg?.statusLine?.template;
+		return {
+			// "none" only disables mclaude's own injection; an installed status line still renders.
+			template: typeof template === "string" && template !== "none" ? template : undefined,
+			lang: typeof cfg?.language === "string" ? cfg.language : undefined,
+		};
+	} catch {
+		return {};
+	}
+}
+const SAVED = readSavedPrefs();
 
 const PROVIDER = process.env.MCLAUDE_PROVIDER_NAME || "";
 const MODEL_HINT = process.env.MCLAUDE_MODEL || "";
-const TEMPLATE = process.env.MCLAUDE_STATUSLINE_TEMPLATE || "default";
-const LANG = process.env.MCLAUDE_LANG || "en";
+const TEMPLATE = process.env.MCLAUDE_STATUSLINE_TEMPLATE || SAVED.template || "default";
+const LANG = process.env.MCLAUDE_LANG || SAVED.lang || "en";
 
 const C = {
 	cyan: "\x1b[36m",

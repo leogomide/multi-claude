@@ -269,6 +269,18 @@ export const en: TranslationDictionary = {
 		createForAnthropic: "Let's create an installation for your Anthropic account.",
 		editName: "Edit name",
 		back: "Back",
+		installStatusLine: "Install status line",
+		removeStatusLine: "Remove status line",
+		statusLineInstalled:
+			"Status line installed in {{path}}. It now also shows up when Claude Code is started without mclaude.",
+		statusLineRemoved: "Status line removed from {{path}}.",
+		statusLineConfirmOverwrite:
+			"This installation already has another status line configured. Replace it with mclaude's?",
+		statusLineError: "Could not update settings.json: {{error}}",
+		statusLineStatus: "Status line",
+		statusLineStateInstalled: "installed (mclaude)",
+		statusLineStateNone: "not installed",
+		statusLineStateOther: "another status line configured",
 	},
 	sidebar: {
 		providerInfo: "Provider Info",
