@@ -102,8 +102,8 @@ export const PROVIDER_TEMPLATES: ProviderTemplate[] = [
 		modelSpecs: MINIMAX_MODEL_SPECS,
 		env: {
 			CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
-			// Recommended by the M Plan Claude Code guide (M4 always thinks; default is max).
-			CLAUDE_CODE_EFFORT_LEVEL: "max",
+			// No CLAUDE_CODE_EFFORT_LEVEL, although the M Plan guide sets it to max: the env
+			// var locks the session and makes Claude Code refuse /effort.
 		},
 	},
 	{
