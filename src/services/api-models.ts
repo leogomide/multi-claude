@@ -5,6 +5,7 @@ import { fetchFlattModels, validateFlattApiKey } from "./flatt.ts";
 import { fetchLiteLLMModels, validateLiteLLMApiKey } from "./litellm.ts";
 import { fetchLlamaCppModels } from "./llamacpp.ts";
 import { fetchLMStudioModels } from "./lmstudio.ts";
+import { fetchMiniMaxModels, validateMiniMaxApiKey } from "./minimax.ts";
 import { fetchNanoGPTModels, validateNanoGPTApiKey } from "./nanogpt.ts";
 import { fetchNineRouterModels, validateNineRouterApiKey } from "./ninerouter.ts";
 import { fetchOllamaModels } from "./ollama.ts";
@@ -49,6 +50,9 @@ const API_KEY_VALIDATION_PROVIDERS = new Set([
 	"omniroute",
 	"9router",
 	"zai",
+	// Not "minimax": the docs never say the M Plan key may call /v1/models, and a
+	// failed validation blocks saving the provider. Fetching still falls back safely.
+	"minimax-api",
 ]);
 const MODEL_FETCHING_PROVIDERS = new Set([
 	"flatt",
@@ -63,6 +67,8 @@ const MODEL_FETCHING_PROVIDERS = new Set([
 	"omniroute",
 	"9router",
 	"zai",
+	"minimax",
+	"minimax-api",
 ]);
 
 export function hasApiModelFetching(templateId: string): boolean {
@@ -171,6 +177,12 @@ async function fetchRaw(
 			if (!baseUrl) return { ok: false, error: "unknown" };
 			return fetchZaiModels(baseUrl, apiKey);
 		}
+		case "minimax":
+		case "minimax-api": {
+			const baseUrl = customBaseUrl || getTemplate(templateId)?.baseUrl;
+			if (!baseUrl) return { ok: false, error: "unknown" };
+			return fetchMiniMaxModels(baseUrl, apiKey);
+		}
 		case "ollama":
 		case "lmstudio":
 		case "llamacpp": {
@@ -221,6 +233,11 @@ export async function validateApiKey(
 			const baseUrl = customBaseUrl || getTemplate(templateId)?.baseUrl;
 			if (!baseUrl) return { valid: false, error: "unknown" };
 			return validateZaiApiKey(baseUrl, apiKey);
+		}
+		case "minimax-api": {
+			const baseUrl = customBaseUrl || getTemplate(templateId)?.baseUrl;
+			if (!baseUrl) return { valid: false, error: "unknown" };
+			return validateMiniMaxApiKey(baseUrl, apiKey);
 		}
 		default:
 			return { valid: false, error: "unknown" };

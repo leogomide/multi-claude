@@ -53,6 +53,7 @@ src/
 │   ├── lmstudio.ts     # Integracao LM Studio
 │   ├── llamacpp.ts     # Integracao llama.cpp
 │   ├── litellm.ts      # Integracao LiteLLM Proxy
+│   ├── minimax.ts      # Integracao MiniMax (M Plan e API)
 │   ├── nanogpt.ts      # Integracao NanoGPT
 │   ├── ninerouter.ts   # Integracao 9Router
 │   ├── omniroute.ts    # Integracao OmniRoute
