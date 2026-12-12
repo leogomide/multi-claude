@@ -51,7 +51,7 @@ Escribe `mclaude`, elige el proveedor y el modelo en un menú de terminal, y Cla
 
 ## Por qué usar
 
-- **21 proveedores en un solo menú** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio y muchos más, además de cualquier gateway compatible con la API de Anthropic.
+- **22 proveedores en un solo menú** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio y muchos más, además de cualquier gateway compatible con la API de Anthropic.
 - **Varias cuentas de Anthropic** — alterna entre tu cuenta personal y la del trabajo sin cerrar sesión.
 - **Instalaciones aisladas** — configuración, MCP e historial separados por contexto (trabajo, personal, cliente).
 - **Claves protegidas** — tus API keys permanecen cifradas en el disco, con contraseña maestra opcional.
@@ -97,7 +97,8 @@ Cualquier argumento adicional se pasa a Claude Code — por ejemplo, `mclaude -p
 | BytePlus ModelArk | Plan de suscripción | [BytePlus](https://www.byteplus.com/en/activity/codingplan) |
 | DeepSeek | API | [platform.deepseek.com](https://platform.deepseek.com) |
 | Kimi Code | Plan de suscripción | [kimi.com](https://www.kimi.com/code/docs/en/more/third-party-agents.html) |
-| MiniMax | Plan de suscripción | [platform.minimax.io](https://platform.minimax.io) |
+| MiniMax M Plan | Plan de suscripción | [platform.minimax.io](https://platform.minimax.io/console/plan) |
+| MiniMax (API) | API | [platform.minimax.io](https://platform.minimax.io) |
 | Moonshot AI | API | [platform.moonshot.ai](https://platform.moonshot.ai) |
 | NanoGPT | Agregador | [nano-gpt.com](https://nano-gpt.com/api) |
 | Novita AI | API | [novita.ai](https://novita.ai) |

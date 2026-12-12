@@ -51,7 +51,7 @@ Type `mclaude`, pick a provider and a model from a terminal menu, and Claude Cod
 
 ## Why multi-claude
 
-- **21 providers in one menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio and more, plus any Anthropic-compatible gateway.
+- **22 providers in one menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio and more, plus any Anthropic-compatible gateway.
 - **Multiple Anthropic accounts** — switch between personal and work accounts without logging out.
 - **Isolated installations** — separate settings, MCP servers and history per context (work, personal, client).
 - **Protected keys** — your API keys are encrypted on disk, with an optional master password.
@@ -97,7 +97,8 @@ Any extra argument is forwarded to Claude Code — for example, `mclaude -p "exp
 | BytePlus ModelArk | Subscription plan | [BytePlus](https://www.byteplus.com/en/activity/codingplan) |
 | DeepSeek | API | [platform.deepseek.com](https://platform.deepseek.com) |
 | Kimi Code | Subscription plan | [kimi.com](https://www.kimi.com/code/docs/en/more/third-party-agents.html) |
-| MiniMax | Subscription plan | [platform.minimax.io](https://platform.minimax.io) |
+| MiniMax M Plan | Subscription plan | [platform.minimax.io](https://platform.minimax.io/console/plan) |
+| MiniMax (API) | API | [platform.minimax.io](https://platform.minimax.io) |
 | Moonshot AI | API | [platform.moonshot.ai](https://platform.moonshot.ai) |
 | NanoGPT | Aggregator | [nano-gpt.com](https://nano-gpt.com/api) |
 | Novita AI | API | [novita.ai](https://novita.ai) |

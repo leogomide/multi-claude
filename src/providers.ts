@@ -7,6 +7,13 @@ import { defaultModelsUrl } from "./utils/validate-url.ts";
 export const FLATT_SPONSOR_URL =
 	"https://flatt.com.br/?utm_source=mclaude&utm_medium=cli&utm_campaign=multi-claude";
 
+// MiniMax's docs list a 1M window for every current text model; max output is not published.
+const MINIMAX_MODEL_SPECS: NonNullable<ProviderTemplate["modelSpecs"]> = {
+	"minimax-m4": { context: 1_000_000 },
+	"minimax-m3.1-flash": { context: 1_000_000 },
+	"minimax-m3": { context: 1_000_000 },
+};
+
 export const PROVIDER_TEMPLATES: ProviderTemplate[] = [
 	{
 		// https://flatt.com.br
@@ -83,18 +90,30 @@ export const PROVIDER_TEMPLATES: ProviderTemplate[] = [
 		},
 	},
 	{
-		// https://platform.minimax.io/docs/coding-plan/claude-code
+		// https://platform.minimax.io/docs/m-plan/claude-code
+		// Same endpoint as the pay-as-you-go API, but the M Plan key (console/plan) is a
+		// different credential: the two keys are not interchangeable. The id stays
+		// "minimax" so existing configs keep pointing at the plan.
 		id: "minimax",
-		description: "MiniMax",
+		description: "MiniMax M Plan",
 		baseUrl: "https://api.minimax.io/anthropic",
-		defaultModels: [
-			"MiniMax-M2.7",
-			"MiniMax-M2.7-highspeed",
-			"MiniMax-M2.5-highspeed",
-			"MiniMax-M2.5",
-			"MiniMax-M2.1",
-			"MiniMax-M2",
-		],
+		// The plan covers M4 and M3.1 Flash only (docs/m-plan/intro).
+		defaultModels: ["MiniMax-M4", "MiniMax-M3.1-Flash"],
+		modelSpecs: MINIMAX_MODEL_SPECS,
+		env: {
+			CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
+			// Recommended by the M Plan Claude Code guide (M4 always thinks; default is max).
+			CLAUDE_CODE_EFFORT_LEVEL: "max",
+		},
+	},
+	{
+		// https://platform.minimax.io/docs/api-reference/text-anthropic-api
+		// Pay-as-you-go key from the Open Platform account, billed against the balance.
+		id: "minimax-api",
+		description: "MiniMax (API)",
+		baseUrl: "https://api.minimax.io/anthropic",
+		defaultModels: ["MiniMax-M4", "MiniMax-M3.1-Flash", "MiniMax-M3"],
+		modelSpecs: MINIMAX_MODEL_SPECS,
 		env: {
 			CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
 		},
