@@ -1,6 +1,12 @@
 ## Changelog
 
-### v2.5.0 (current)
+### v2.6.0 (current)
+
+- **feat:** MiniMax is now split into two providers — "MiniMax M Plan" (subscription key from console/plan; existing MiniMax providers become this one) and "MiniMax (API)" (pay-as-you-go key); both use the same endpoint, but the keys are not interchangeable
+- **feat:** MiniMax providers fetch their model list from the API, with the 1M context window filled in for each model; the API provider also validates the key when it is added
+- **fix:** updated MiniMax models to MiniMax-M4, MiniMax-M3.1-Flash and MiniMax-M3 (M3 is API only), replacing the retired M2.x models
+
+### v2.5.0
 
 - **feat:** the status line can now be installed into a Claude Code installation — in Manage installations, pick an installation and choose "Install status line"; it is written to that installation's `settings.json` and shows up even when Claude Code is started without mclaude (it can be removed the same way)
 - **feat:** the default installation (`~/.claude`) is now listed in Manage installations, so the status line can be installed there too
