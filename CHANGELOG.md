@@ -1,6 +1,10 @@
 ## Changelog
 
-### v2.6.0 (current)
+### v2.6.1 (current)
+
+- **fix:** MiniMax M Plan no longer pins the effort level to max, which made Claude Code ignore `/effort` — the level chosen in Claude Code (default `high`) is now sent to MiniMax
+
+### v2.6.0
 
 - **feat:** MiniMax is now split into two providers — "MiniMax M Plan" (subscription key from console/plan; existing MiniMax providers become this one) and "MiniMax (API)" (pay-as-you-go key); both use the same endpoint, but the keys are not interchangeable
 - **feat:** MiniMax providers fetch their model list from the API, with the 1M context window filled in for each model; the API provider also validates the key when it is added
