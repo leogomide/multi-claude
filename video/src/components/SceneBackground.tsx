@@ -56,6 +56,16 @@ export const SceneBackground: React.FC = () => {
 					/>
 				);
 			})}
+			{/* Dot grid, drifting slowly and faded out towards the edges. */}
+			<AbsoluteFill
+				style={{
+					backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.11) 1.4px, transparent 1.6px)",
+					backgroundSize: "38px 38px",
+					backgroundPosition: `${frame * 0.25}px ${frame * 0.4}px`,
+					maskImage: "radial-gradient(ellipse at 50% 45%, black 20%, transparent 72%)",
+					WebkitMaskImage: "radial-gradient(ellipse at 50% 45%, black 20%, transparent 72%)",
+				}}
+			/>
 			{/* Vignette: pulls the eye back to the centre of the frame. */}
 			<AbsoluteFill
 				style={{

@@ -8,7 +8,7 @@ import { TerminalCursor } from "../components/TerminalCursor";
 import { TerminalFooter } from "../components/TerminalFooter";
 import { TerminalHeader } from "../components/TerminalHeader";
 import { TerminalWindow } from "../components/TerminalWindow";
-import { TextOverlay } from "../components/TextOverlay";
+import { Headline } from "../components/Headline";
 import { COLORS, ROW_GAP, ROW_HEIGHT } from "../constants";
 import { LITERAL } from "../copy";
 import { useCopy } from "../LocaleContext";
@@ -32,9 +32,9 @@ const ALL_MODELS = [
 
 const SEARCH_TEXT = "GLM-5";
 const TYPE_START = 6;
-const CHAR_FRAMES = 2;
-const TYPE_END = typedEnd(SEARCH_TEXT, TYPE_START, CHAR_FRAMES); // 16
-const SELECT_FRAME = 76;
+const CHAR_FRAMES = 3;
+const TYPE_END = typedEnd(SEARCH_TEXT, TYPE_START, CHAR_FRAMES); // 21
+const SELECT_FRAME = 58;
 
 export const ModelSelectScene: React.FC = () => {
 	const frame = useCurrentFrame();
@@ -103,7 +103,7 @@ export const ModelSelectScene: React.FC = () => {
 							{doneTyping && <HighlightBar top={0} appearFrame={TYPE_END} />}
 							{filteredModels.map((model, i) => {
 								const isActive = i === 0 && doneTyping;
-								const itemOpacity = interpolate(frame - TYPE_END - i * 2, [0, 8], [0, 1], {
+								const itemOpacity = interpolate(frame - TYPE_END - i * 2, [0, 6], [0, 1], {
 									extrapolateLeft: "clamp",
 									extrapolateRight: "clamp",
 								});
@@ -169,7 +169,7 @@ export const ModelSelectScene: React.FC = () => {
 			<KeyBadge label="⏎" startFrame={SELECT_FRAME - 4} />
 			<Flash startFrame={SELECT_FRAME} rgb="139, 233, 253" />
 
-			<TextOverlay text={copy.modelSelect.caption} startFrame={4} durationFrames={54} />
+			<Headline text={copy.modelSelect.caption} step={3} />
 		</div>
 	);
 };

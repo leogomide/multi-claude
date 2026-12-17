@@ -3,14 +3,14 @@ import { typed, typedEnd } from "../animations";
 import { Flash } from "../components/Flash";
 import { TerminalCursor } from "../components/TerminalCursor";
 import { TerminalWindow } from "../components/TerminalWindow";
-import { TextOverlay } from "../components/TextOverlay";
+import { Headline } from "../components/Headline";
 import { COLORS } from "../constants";
 import { LITERAL } from "../copy";
 import { useCopy } from "../LocaleContext";
 
-const CHAR_FRAMES = 2;
+const CHAR_FRAMES = 3;
 const TYPE_START = 8;
-const ENTER_FRAME = typedEnd(LITERAL.command, TYPE_START, CHAR_FRAMES) + 6; // 28
+const ENTER_FRAME = typedEnd(LITERAL.command, TYPE_START, CHAR_FRAMES) + 4; // 33
 const BOOT_FRAME = ENTER_FRAME + 6;
 
 export const TerminalOpenScene: React.FC = () => {
@@ -21,7 +21,7 @@ export const TerminalOpenScene: React.FC = () => {
 	const showEnter = frame >= ENTER_FRAME;
 	const showBoot = frame >= BOOT_FRAME;
 
-	const loadingDots = showEnter ? ".".repeat((Math.floor((frame - ENTER_FRAME) / 4) % 3) + 1) : "";
+	const loadingDots = showEnter ? ".".repeat((Math.floor((frame - ENTER_FRAME) / 3) % 3) + 1) : "";
 
 	const line = (delay: number) =>
 		interpolate(frame - BOOT_FRAME - delay, [0, 8], [0, 1], {
@@ -52,10 +52,10 @@ export const TerminalOpenScene: React.FC = () => {
 									<div style={{ color: COLORS.cyan, marginBottom: 8, opacity: line(0) }}>
 										{copy.terminalOpen.starting}
 									</div>
-									<div style={{ color: COLORS.green, opacity: line(4) }}>
+									<div style={{ color: COLORS.green, opacity: line(5) }}>
 										✔ {copy.terminalOpen.configLoaded}
 									</div>
-									<div style={{ color: COLORS.green, opacity: line(12) }}>
+									<div style={{ color: COLORS.green, opacity: line(10) }}>
 										✔ {copy.terminalOpen.providersConfigured}
 									</div>
 								</>
@@ -67,7 +67,7 @@ export const TerminalOpenScene: React.FC = () => {
 
 			<Flash startFrame={ENTER_FRAME} rgb="255, 255, 255" peak={0.28} />
 
-			<TextOverlay text={copy.terminalOpen.caption} startFrame={3} durationFrames={40} />
+			<Headline text={copy.terminalOpen.caption} step={1} />
 		</div>
 	);
 };

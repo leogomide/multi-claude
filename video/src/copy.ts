@@ -9,7 +9,8 @@
 export type Locale = "en" | "pt-BR";
 
 export type Copy = {
-	intro: { tagline: string; footnote: string };
+	/** `line2` is where the provider names cycle before it settles. */
+	intro: { line1: string; line2: string; footnote: string };
 	terminalOpen: {
 		caption: string;
 		loading: string;
@@ -33,6 +34,7 @@ export type Copy = {
 		template: string;
 		models: string;
 		modelsValue: string;
+		modelsFromApi: string;
 		baseUrl: string;
 	};
 	modelSelect: {
@@ -59,7 +61,7 @@ export type Copy = {
 		description: string;
 		descSkipPermissions: string;
 	};
-	launch: { caption: string; withEffort: string };
+	launch: { caption: string; withEffort: string; prompt: string };
 	// Statusline labels come from src/statusline-script.mjs (const L).
 	statusline: { session: string; api: string; cost: string; left: string };
 	footer: {
@@ -76,18 +78,19 @@ export type Copy = {
 
 const en: Copy = {
 	intro: {
-		tagline: "One CLI. Any Provider.",
-		footnote: "20+ providers for Claude Code",
+		line1: "One CLI.",
+		line2: "Any provider.",
+		footnote: "20+ providers for Claude Code, one menu",
 	},
 	terminalOpen: {
-		caption: "Launch mclaude from any terminal",
+		caption: "Run *mclaude* in any terminal",
 		loading: "Loading",
 		starting: "Starting mclaude...",
 		configLoaded: "Configuration loaded",
 		providersConfigured: "4 providers configured",
 	},
 	mainMenu: {
-		caption: "Pick the provider you want to code with",
+		caption: "Pick a *provider*",
 		groupStart: "Start Claude Code",
 		groupOptions: "Options",
 		defaultLaunch: "Claude Code (default)",
@@ -102,10 +105,11 @@ const en: Copy = {
 		template: "Template",
 		models: "Models",
 		modelsValue: "12 models",
+		modelsFromApi: "fetched from the API",
 		baseUrl: "Base URL",
 	},
 	modelSelect: {
-		caption: "Browse and search models from any provider",
+		caption: "Search any *model*",
 		title: "Select a model",
 		modelInfo: "Model Info",
 		name: "Name",
@@ -116,7 +120,7 @@ const en: Copy = {
 		yes: "Yes",
 	},
 	flags: {
-		caption: "Configure launch options",
+		caption: "Set your *launch options*",
 		title: "Launch options",
 		groupPermissions: "Permissions",
 		groupDevelopment: "Development",
@@ -129,8 +133,9 @@ const en: Copy = {
 		descSkipPermissions: "Skip all permission prompts",
 	},
 	launch: {
-		caption: "Claude Code is running on Z.AI",
+		caption: "Claude Code, running on *Z.AI*",
 		withEffort: " with high effort · ",
+		prompt: "refactor the auth module and add tests",
 	},
 	statusline: { session: "Session", api: "API", cost: "Cost", left: "left" },
 	footer: {
@@ -143,7 +148,7 @@ const en: Copy = {
 		launch: "launch",
 	},
 	outro: {
-		heading: "Get Started",
+		heading: "Get started",
 		requires: "requires Node.js 22+",
 		sponsoredBy: "SPONSORED BY",
 	},
@@ -151,18 +156,19 @@ const en: Copy = {
 
 const ptBR: Copy = {
 	intro: {
-		tagline: "Um CLI. Qualquer provedor.",
-		footnote: "20+ provedores para o Claude Code",
+		line1: "Um CLI.",
+		line2: "Qualquer provedor.",
+		footnote: "20+ provedores para o Claude Code, num só menu",
 	},
 	terminalOpen: {
-		caption: "Rode o mclaude de qualquer terminal",
+		caption: "Rode o *mclaude* em qualquer terminal",
 		loading: "Carregando",
 		starting: "Iniciando mclaude...",
 		configLoaded: "Configuração carregada",
 		providersConfigured: "4 provedores configurados",
 	},
 	mainMenu: {
-		caption: "Escolha o provedor para programar",
+		caption: "Escolha o *provedor*",
 		groupStart: "Iniciar Claude Code",
 		groupOptions: "Opções",
 		defaultLaunch: "Claude Code (padrão)",
@@ -177,10 +183,11 @@ const ptBR: Copy = {
 		template: "Template",
 		models: "Modelos",
 		modelsValue: "12 modelos",
+		modelsFromApi: "carregados da API",
 		baseUrl: "URL Base",
 	},
 	modelSelect: {
-		caption: "Navegue e busque modelos de qualquer provedor",
+		caption: "Busque qualquer *modelo*",
 		title: "Selecione um modelo",
 		modelInfo: "Info do Modelo",
 		name: "Nome",
@@ -191,7 +198,7 @@ const ptBR: Copy = {
 		yes: "Sim",
 	},
 	flags: {
-		caption: "Configure as opções de lançamento",
+		caption: "Ajuste as *opções de lançamento*",
 		title: "Opções de lançamento",
 		groupPermissions: "Permissões",
 		groupDevelopment: "Desenvolvimento",
@@ -204,8 +211,9 @@ const ptBR: Copy = {
 		descSkipPermissions: "Pular todos os prompts de permissão",
 	},
 	launch: {
-		caption: "Claude Code rodando na Z.AI",
+		caption: "Claude Code rodando na *Z.AI*",
 		withEffort: " com esforço alto · ",
+		prompt: "refatore o módulo de auth e adicione testes",
 	},
 	statusline: { session: "Sessao", api: "API", cost: "Custo", left: "rest." },
 	footer: {
@@ -235,6 +243,19 @@ export const LITERAL = {
 	runCmd: "$ mclaude",
 	repo: "github.com/leogomide/multi-claude",
 	sponsorName: "Flatt",
+	sponsorBaseUrl: "infer.flatt.com.br",
+	/** Names the intro cycles through, all real templates in src/providers.ts. */
+	introProviders: [
+		"Anthropic",
+		"Flatt",
+		"DeepSeek",
+		"Z.AI",
+		"OpenRouter",
+		"Kimi",
+		"MiniMax",
+		"Ollama",
+		"LM Studio",
+	],
 	provider: "Z.AI Coding Plan",
 	providerBaseUrl: "api.z.ai/api/anthropic",
 	model: "GLM-5.3",

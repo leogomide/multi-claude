@@ -12,8 +12,8 @@ export const COLORS = {
 	titleBar: "#282a36",
 	dimGray: "#44475a",
 	deepBlue: "#1d4f9c",
-	// Flatt brand, same hex as the sponsor CTA badge in both READMEs
-	sponsor: "#4b3fe6",
+	// Flatt brand blue, same hex as assets/sponsors/*.svg and the README CTA badge
+	sponsor: "#315CDE",
 };
 
 export const FPS = 30;
@@ -21,29 +21,31 @@ export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
 // Bump on every release — these are the versions the video shows on screen.
-export const MCLAUDE_VERSION = "2.0.0";
+export const MCLAUDE_VERSION = "2.7.0";
 export const CLAUDE_CODE_VERSION = "2.1.72";
 
-// Tuned so the finished video lands on exactly 600 frames = 20.000s:
-// sum(SCENE_DURATIONS) - 6 * TRANSITION_FRAMES = 648 - 48 = 600.
+// Brisk but readable: the whole cut is ~18s so it plays out before a README
+// visitor scrolls past. sum(SCENE_DURATIONS) - 6 * TRANSITION_FRAMES.
 export const SCENE_DURATIONS = {
-	intro: 86,
-	terminalOpen: 71,
-	mainMenu: 101,
-	modelSelect: 101,
-	flags: 71,
-	launch: 101,
-	outro: 117,
+	intro: 96,
+	terminalOpen: 64,
+	mainMenu: 84,
+	modelSelect: 80,
+	flags: 64,
+	launch: 90,
+	outro: 130,
 };
 
-export const TRANSITION_FRAMES = 8;
+export const TRANSITION_FRAMES = 12;
 
 export const TOTAL_DURATION =
 	Object.values(SCENE_DURATIONS).reduce((a, b) => a + b, 0) - 6 * TRANSITION_FRAMES; // 6 transitions between 7 scenes
 
 export const TERMINAL = {
-	width: 1720,
-	height: 860,
+	width: 1640,
+	height: 840,
+	/** Space above the window for the scene headline. */
+	top: 168,
 	borderRadius: 16,
 	titleBarHeight: 48,
 	padding: 32,

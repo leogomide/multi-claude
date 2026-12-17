@@ -7,13 +7,15 @@ import { Sidebar } from "../components/Sidebar";
 import { TerminalFooter } from "../components/TerminalFooter";
 import { TerminalHeader } from "../components/TerminalHeader";
 import { TerminalWindow } from "../components/TerminalWindow";
-import { TextOverlay } from "../components/TextOverlay";
+import { Headline } from "../components/Headline";
 import { COLORS } from "../constants";
 import { LITERAL } from "../copy";
 import { useCopy } from "../LocaleContext";
 
-const MOVE_FRAME = 30;
-const SELECT_FRAME = 72;
+// Two presses of ↓: default launch -> Flatt -> Z.AI.
+const MOVE_1 = 20;
+const MOVE_2 = 34;
+const SELECT_FRAME = 60;
 
 export const MainMenuScene: React.FC = () => {
 	const frame = useCurrentFrame();
@@ -22,17 +24,18 @@ export const MainMenuScene: React.FC = () => {
 
 	const fadeIn = enter({ frame, fps });
 
-	// Cursor starts on the default launch and moves down to the Z.AI provider.
-	const activeIndex = frame < MOVE_FRAME ? 0 : 1;
+	const activeIndex = frame < MOVE_1 ? 0 : frame < MOVE_2 ? 1 : 2;
+	const previousIndex = frame < MOVE_2 ? 0 : 1;
+	const moveFrame = frame < MOVE_2 ? MOVE_1 : MOVE_2;
 
 	const groups = [
 		{
 			label: copy.mainMenu.groupStart,
 			items: [
 				{ icon: "🏠", label: copy.mainMenu.defaultLaunch },
+				{ icon: "🚀", label: LITERAL.sponsorName },
 				{ icon: "🚀", label: LITERAL.provider },
 				{ icon: "🚀", label: "OpenRouter" },
-				{ icon: "🚀", label: "DeepSeek" },
 			],
 		},
 		{
@@ -53,7 +56,14 @@ export const MainMenuScene: React.FC = () => {
 					{ label: copy.mainMenu.template, value: "Anthropic" },
 					{ label: copy.mainMenu.auth, value: "OAuth", color: COLORS.green },
 				]
-			: [
+			: activeIndex === 1
+				? [
+						{ label: copy.mainMenu.name, value: LITERAL.sponsorName },
+						{ label: copy.mainMenu.template, value: LITERAL.sponsorName },
+						{ label: copy.mainMenu.models, value: copy.mainMenu.modelsFromApi, color: COLORS.cyan },
+						{ label: copy.mainMenu.baseUrl, value: LITERAL.sponsorBaseUrl, color: COLORS.gray },
+					]
+				: [
 					{ label: copy.mainMenu.name, value: LITERAL.provider },
 					{ label: copy.mainMenu.template, value: LITERAL.provider },
 					{ label: copy.mainMenu.models, value: copy.mainMenu.modelsValue, color: COLORS.cyan },
@@ -77,8 +87,8 @@ export const MainMenuScene: React.FC = () => {
 						<GroupedMenu
 							groups={groups}
 							activeIndex={activeIndex}
-							previousIndex={0}
-							moveFrame={MOVE_FRAME}
+							previousIndex={previousIndex}
+							moveFrame={moveFrame}
 							appearFrame={4}
 						/>
 					</div>
@@ -95,11 +105,12 @@ export const MainMenuScene: React.FC = () => {
 				/>
 			</TerminalWindow>
 
-			<KeyBadge label="↓" startFrame={MOVE_FRAME - 4} />
+			<KeyBadge label="↓" startFrame={MOVE_1 - 4} />
+			<KeyBadge label="↓" startFrame={MOVE_2 - 4} />
 			<KeyBadge label="⏎" startFrame={SELECT_FRAME - 4} />
 			<Flash startFrame={SELECT_FRAME} rgb="139, 233, 253" />
 
-			<TextOverlay text={copy.mainMenu.caption} startFrame={4} durationFrames={54} />
+			<Headline text={copy.mainMenu.caption} step={2} />
 		</div>
 	);
 };

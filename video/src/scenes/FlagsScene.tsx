@@ -7,13 +7,13 @@ import { Sidebar } from "../components/Sidebar";
 import { TerminalFooter } from "../components/TerminalFooter";
 import { TerminalHeader } from "../components/TerminalHeader";
 import { TerminalWindow } from "../components/TerminalWindow";
-import { TextOverlay } from "../components/TextOverlay";
+import { Headline } from "../components/Headline";
 import { COLORS } from "../constants";
 import { LITERAL } from "../copy";
 import { useCopy } from "../LocaleContext";
 
-const TOGGLE_SKIP = 22;
-const ENTER_LAUNCH = 50;
+const TOGGLE_SKIP = 20;
+const ENTER_LAUNCH = 44;
 
 export const FlagsScene: React.FC = () => {
 	const frame = useCurrentFrame();
@@ -97,7 +97,7 @@ export const FlagsScene: React.FC = () => {
 			<KeyBadge label="⏎" startFrame={ENTER_LAUNCH - 4} />
 			<Flash startFrame={ENTER_LAUNCH} rgb="80, 250, 123" />
 
-			<TextOverlay text={copy.flags.caption} startFrame={3} durationFrames={34} />
+			<Headline text={copy.flags.caption} step={4} />
 		</div>
 	);
 };

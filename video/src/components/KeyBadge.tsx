@@ -21,8 +21,8 @@ export const KeyBadge: React.FC<{ label: string; startFrame: number }> = ({
 		<div
 			style={{
 				position: "absolute",
-				bottom: 190,
-				right: 120,
+				bottom: 150,
+				right: 180,
 				opacity: progress,
 				transform: `scale(${0.82 + progress * 0.18})`,
 			}}

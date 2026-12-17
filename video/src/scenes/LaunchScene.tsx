@@ -1,16 +1,16 @@
-import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { enter } from "../animations";
-import { SceneBackground } from "../components/SceneBackground";
+import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { enter, typed } from "../animations";
+import { Headline } from "../components/Headline";
 import { TerminalCursor } from "../components/TerminalCursor";
-import { TextOverlay } from "../components/TextOverlay";
-import { CLAUDE_CODE_VERSION, COLORS, TERMINAL } from "../constants";
+import { TerminalWindow } from "../components/TerminalWindow";
+import { CLAUDE_CODE_VERSION, COLORS } from "../constants";
 import { LITERAL } from "../copy";
 import { useCopy } from "../LocaleContext";
-import { mono } from "../fonts";
 
-const HEADER_START = 4;
-const PROMPT_START = 26;
-const STATUSLINE_START = 40;
+const HEADER_START = 2;
+const PROMPT_START = 12;
+const STATUSLINE_START = 20;
+const TYPE_START = 30;
 
 // GitHub-dark tones: the statusline needs more contrast than the Dracula
 // palette gives at this size.
@@ -41,73 +41,14 @@ export const LaunchScene: React.FC = () => {
 
 	return (
 		<div style={{ width: "100%", height: "100%", position: "absolute" }}>
-			<AbsoluteFill
-				style={{
-					display: "flex",
-					justifyContent: "center",
-					alignItems: "center",
-					fontFamily: mono,
-				}}
-			>
-				<SceneBackground />
-				<div
-					style={{
-						width: TERMINAL.width,
-						height: TERMINAL.height,
-						backgroundColor: COLORS.terminalBg,
-						borderRadius: TERMINAL.borderRadius,
-						boxShadow: `0 30px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px ${COLORS.dimGray}, 0 0 90px rgba(139, 233, 253, 0.08)`,
-						display: "flex",
-						flexDirection: "column",
-						overflow: "hidden",
-						position: "relative",
-						zIndex: 1,
-					}}
-				>
-					{/* Title bar */}
-					<div
-						style={{
-							height: TERMINAL.titleBarHeight,
-							background: `linear-gradient(180deg, #30323f 0%, ${COLORS.titleBar} 100%)`,
-							display: "flex",
-							alignItems: "center",
-							paddingLeft: 20,
-							gap: 8,
-							flexShrink: 0,
-							borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
-						}}
-					>
-						<div
-							style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: COLORS.red }}
-						/>
-						<div
-							style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: COLORS.yellow }}
-						/>
-						<div
-							style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: COLORS.green }}
-						/>
-						<div
-							style={{
-								flex: 1,
-								textAlign: "center",
-								color: SL.label,
-								fontSize: 18,
-								marginRight: 60,
-							}}
-						>
-							claude — {LITERAL.cwd}
-						</div>
-					</div>
-
-					{/* Terminal content */}
+			<TerminalWindow title={`claude — ${LITERAL.cwd}`}>
 					<div
 						style={{
 							flex: 1,
-							padding: 40,
-							paddingBottom: 0,
 							display: "flex",
 							flexDirection: "column",
 							color: COLORS.white,
+							lineHeight: "normal",
 						}}
 					>
 						{/* ── Claude Code header ── */}
@@ -158,6 +99,7 @@ export const LaunchScene: React.FC = () => {
 								style={{ display: "flex", alignItems: "center", fontSize: 34, marginBottom: 12 }}
 							>
 								<span style={{ color: "#ffffff", fontWeight: 700, marginRight: 12 }}>›</span>
+								<span style={{ color: "#ffffff" }}>{typed(copy.launch.prompt, frame, TYPE_START, 1)}</span>
 								<TerminalCursor color="#ffffff" />
 							</div>
 							<div
@@ -253,10 +195,9 @@ export const LaunchScene: React.FC = () => {
 							</div>
 						</div>
 					</div>
-				</div>
-			</AbsoluteFill>
+			</TerminalWindow>
 
-			<TextOverlay text={copy.launch.caption} startFrame={PROMPT_START + 2} durationFrames={40} />
+			<Headline text={copy.launch.caption} step={5} />
 		</div>
 	);
 };
