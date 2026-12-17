@@ -43,7 +43,7 @@ Digite `mclaude`, escolha o provedor e o modelo num menu no terminal, e o Claude
     é o primeiro da lista, basta colar a chave.
   </p>
   <a href="https://flatt.com.br/?utm_source=github&utm_medium=sponsor&utm_campaign=multi-claude">
-    <img src="https://img.shields.io/badge/Comece%20com%20a%20Flatt-4b3fe6?style=for-the-badge" alt="Comece com a Flatt"/>
+    <img src="https://img.shields.io/badge/Comece%20com%20a%20Flatt-315CDE?style=for-the-badge" alt="Comece com a Flatt"/>
   </a>
 </div>
 
@@ -51,7 +51,7 @@ Digite `mclaude`, escolha o provedor e o modelo num menu no terminal, e o Claude
 
 ## Por que usar
 
-- **24 provedores num só menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio e muitos outros, além de qualquer gateway compatível com a API da Anthropic.
+- **20+ provedores num só menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio e muitos outros, além de qualquer gateway compatível com a API da Anthropic.
 - **Várias contas Anthropic** — alterne entre conta pessoal e de trabalho sem fazer logout.
 - **Instalações isoladas** — configurações, MCPs e histórico separados por contexto (trabalho, pessoal, cliente).
 - **Chaves protegidas** — suas API keys ficam criptografadas no disco, com senha mestra opcional.
@@ -163,7 +163,7 @@ As API keys são criptografadas com **AES-256-GCM** antes de irem para o disco. 
 ## Patrocinadores
 
 <a href="https://flatt.com.br/?utm_source=github&utm_medium=sponsor&utm_campaign=multi-claude">
-  <img src="assets/sponsors/flatt.png" alt="Flatt" width="40" align="left"/>
+  <img src="assets/sponsors/simbolo-azul.svg" alt="Flatt" width="40" align="left"/>
 </a>
 
 **[Flatt](https://flatt.com.br/?utm_source=github&utm_medium=sponsor&utm_campaign=multi-claude)** — inferência a preço fixo mensal, feita para agentes de código que rodam o dia inteiro. Provedor nativo do mclaude, o primeiro da lista.

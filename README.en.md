@@ -43,7 +43,7 @@ Type `mclaude`, pick a provider and a model from a terminal menu, and Claude Cod
     first on the list, just paste your key.
   </p>
   <a href="https://flatt.com.br/?utm_source=github&utm_medium=sponsor&utm_campaign=multi-claude">
-    <img src="https://img.shields.io/badge/Get%20started%20with%20Flatt-4b3fe6?style=for-the-badge" alt="Get started with Flatt"/>
+    <img src="https://img.shields.io/badge/Get%20started%20with%20Flatt-315CDE?style=for-the-badge" alt="Get started with Flatt"/>
   </a>
 </div>
 
@@ -51,7 +51,7 @@ Type `mclaude`, pick a provider and a model from a terminal menu, and Claude Cod
 
 ## Why multi-claude
 
-- **24 providers in one menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio and more, plus any Anthropic-compatible gateway.
+- **20+ providers in one menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio and more, plus any Anthropic-compatible gateway.
 - **Multiple Anthropic accounts** — switch between personal and work accounts without logging out.
 - **Isolated installations** — separate settings, MCP servers and history per context (work, personal, client).
 - **Protected keys** — your API keys are encrypted on disk, with an optional master password.
@@ -163,7 +163,7 @@ API keys are encrypted with **AES-256-GCM** before they touch the disk. For an e
 ## Sponsors
 
 <a href="https://flatt.com.br/?utm_source=github&utm_medium=sponsor&utm_campaign=multi-claude">
-  <img src="assets/sponsors/flatt.png" alt="Flatt" width="40" align="left"/>
+  <img src="assets/sponsors/simbolo-azul.svg" alt="Flatt" width="40" align="left"/>
 </a>
 
 **[Flatt](https://flatt.com.br/?utm_source=github&utm_medium=sponsor&utm_campaign=multi-claude)** — flat-rate LLM inference for coding agents that run all day. A native mclaude provider, first on the list.
