@@ -51,7 +51,7 @@ Escribe `mclaude`, elige el proveedor y el modelo en un menú de terminal, y Cla
 
 ## Por qué usar
 
-- **22 proveedores en un solo menú** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio y muchos más, además de cualquier gateway compatible con la API de Anthropic.
+- **24 proveedores en un solo menú** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio y muchos más, además de cualquier gateway compatible con la API de Anthropic.
 - **Varias cuentas de Anthropic** — alterna entre tu cuenta personal y la del trabajo sin cerrar sesión.
 - **Instalaciones aisladas** — configuración, MCP e historial separados por contexto (trabajo, personal, cliente).
 - **Claves protegidas** — tus API keys permanecen cifradas en el disco, con contraseña maestra opcional.
@@ -102,6 +102,8 @@ Cualquier argumento adicional se pasa a Claude Code — por ejemplo, `mclaude -p
 | Moonshot AI | API | [platform.moonshot.ai](https://platform.moonshot.ai) |
 | NanoGPT | Agregador | [nano-gpt.com](https://nano-gpt.com/api) |
 | Novita AI | API | [novita.ai](https://novita.ai) |
+| OpenCode Zen | Agregador | [opencode.ai](https://opencode.ai/zen) |
+| OpenCode Go | Plan de suscripción | [opencode.ai](https://opencode.ai/go) |
 | OpenRouter | Agregador | [openrouter.ai](https://openrouter.ai/keys) |
 | Poe | Agregador | [poe.com](https://poe.com) |
 | Requesty | Agregador | [requesty.ai](https://requesty.ai) |
@@ -114,7 +116,7 @@ Cualquier argumento adicional se pasa a Claude Code — por ejemplo, `mclaude -p
 | 9Router | Local | [GitHub](https://github.com/decolua/9router) |
 | Proveedor personalizado | Cualquier API compatible con Anthropic | — |
 
-Los proveedores locales no necesitan API key. En Flatt, OpenRouter, NanoGPT, LiteLLM y los locales, la lista de modelos se carga automáticamente.
+Los proveedores locales no necesitan API key. En Flatt, OpenRouter, NanoGPT, OpenCode, LiteLLM y los locales, la lista de modelos se carga automáticamente.
 
 ### Proveedor personalizado
 

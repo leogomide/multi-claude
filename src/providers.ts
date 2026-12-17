@@ -180,6 +180,41 @@ export const PROVIDER_TEMPLATES: ProviderTemplate[] = [
 		},
 	},
 	{
+		// https://opencode.ai/docs/zen/
+		// Pay-as-you-go gateway. Claude Code appends /v1/messages to the base URL; the key
+		// (opencode.ai console) is accepted both as Bearer and as x-api-key. The model list
+		// comes from /inference/v1/models, filtered to the models served on the Messages API.
+		id: "opencode",
+		description: "OpenCode Zen",
+		baseUrl: "https://opencode.ai/inference/anthropic",
+		defaultModels: ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
+		modelSpecs: {
+			"claude-opus-5-5": { context: 1_000_000, maxOutput: 128_000 },
+			"claude-sonnet-5-5": { context: 1_000_000, maxOutput: 128_000 },
+			"claude-haiku-5-5": { context: 1_000_000, maxOutput: 128_000 },
+		},
+		env: {
+			CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
+		},
+	},
+	{
+		// https://opencode.ai/docs/go/
+		// Subscription plan with its own endpoint and catalog. Go rejects requests without a
+		// session header; it accepts the X-Claude-Code-Session-Id that Claude Code sends.
+		id: "opencode-go",
+		description: "OpenCode Go",
+		baseUrl: "https://opencode.ai/inference/go/anthropic",
+		defaultModels: ["minimax-m4", "qwen4-max", "claude-haiku-5-5"],
+		modelSpecs: {
+			"minimax-m4": { context: 1_000_000 },
+			"qwen4-max": { context: 1_000_000 },
+			"claude-haiku-5-5": { context: 1_000_000, maxOutput: 128_000 },
+		},
+		env: {
+			CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
+		},
+	},
+	{
 		// https://openrouter.ai/docs/guides/guides/claude-code-integration
 		id: "openrouter",
 		description: "OpenRouter",

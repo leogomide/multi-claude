@@ -10,6 +10,7 @@ import { fetchNanoGPTModels, validateNanoGPTApiKey } from "./nanogpt.ts";
 import { fetchNineRouterModels, validateNineRouterApiKey } from "./ninerouter.ts";
 import { fetchOllamaModels } from "./ollama.ts";
 import { fetchOmniRouteModels, validateOmniRouteApiKey } from "./omniroute.ts";
+import { fetchOpenCodeModels, validateOpenCodeApiKey } from "./opencode.ts";
 import type { OpenRouterModelMeta } from "./openrouter.ts";
 import { fetchOpenRouterModels, validateOpenRouterApiKey } from "./openrouter.ts";
 import { fetchRequestyModels, validateRequestyApiKey } from "./requesty.ts";
@@ -53,6 +54,8 @@ const API_KEY_VALIDATION_PROVIDERS = new Set([
 	// Not "minimax": the docs never say the M Plan key may call /v1/models, and a
 	// failed validation blocks saving the provider. Fetching still falls back safely.
 	"minimax-api",
+	"opencode",
+	"opencode-go",
 ]);
 const MODEL_FETCHING_PROVIDERS = new Set([
 	"flatt",
@@ -69,6 +72,8 @@ const MODEL_FETCHING_PROVIDERS = new Set([
 	"zai",
 	"minimax",
 	"minimax-api",
+	"opencode",
+	"opencode-go",
 ]);
 
 export function hasApiModelFetching(templateId: string): boolean {
@@ -183,6 +188,12 @@ async function fetchRaw(
 			if (!baseUrl) return { ok: false, error: "unknown" };
 			return fetchMiniMaxModels(baseUrl, apiKey);
 		}
+		case "opencode":
+		case "opencode-go": {
+			const baseUrl = customBaseUrl || getTemplate(templateId)?.baseUrl;
+			if (!baseUrl) return { ok: false, error: "unknown" };
+			return fetchOpenCodeModels(baseUrl, apiKey);
+		}
 		case "ollama":
 		case "lmstudio":
 		case "llamacpp": {
@@ -238,6 +249,12 @@ export async function validateApiKey(
 			const baseUrl = customBaseUrl || getTemplate(templateId)?.baseUrl;
 			if (!baseUrl) return { valid: false, error: "unknown" };
 			return validateMiniMaxApiKey(baseUrl, apiKey);
+		}
+		case "opencode":
+		case "opencode-go": {
+			const baseUrl = customBaseUrl || getTemplate(templateId)?.baseUrl;
+			if (!baseUrl) return { valid: false, error: "unknown" };
+			return validateOpenCodeApiKey(baseUrl, apiKey);
 		}
 		default:
 			return { valid: false, error: "unknown" };

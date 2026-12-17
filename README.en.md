@@ -51,7 +51,7 @@ Type `mclaude`, pick a provider and a model from a terminal menu, and Claude Cod
 
 ## Why multi-claude
 
-- **22 providers in one menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio and more, plus any Anthropic-compatible gateway.
+- **24 providers in one menu** — DeepSeek, OpenRouter, Z.AI, MiniMax, Kimi, Ollama, LM Studio and more, plus any Anthropic-compatible gateway.
 - **Multiple Anthropic accounts** — switch between personal and work accounts without logging out.
 - **Isolated installations** — separate settings, MCP servers and history per context (work, personal, client).
 - **Protected keys** — your API keys are encrypted on disk, with an optional master password.
@@ -102,6 +102,8 @@ Any extra argument is forwarded to Claude Code — for example, `mclaude -p "exp
 | Moonshot AI | API | [platform.moonshot.ai](https://platform.moonshot.ai) |
 | NanoGPT | Aggregator | [nano-gpt.com](https://nano-gpt.com/api) |
 | Novita AI | API | [novita.ai](https://novita.ai) |
+| OpenCode Zen | Aggregator | [opencode.ai](https://opencode.ai/zen) |
+| OpenCode Go | Subscription plan | [opencode.ai](https://opencode.ai/go) |
 | OpenRouter | Aggregator | [openrouter.ai](https://openrouter.ai/keys) |
 | Poe | Aggregator | [poe.com](https://poe.com) |
 | Requesty | Aggregator | [requesty.ai](https://requesty.ai) |
@@ -114,7 +116,7 @@ Any extra argument is forwarded to Claude Code — for example, `mclaude -p "exp
 | 9Router | Local | [GitHub](https://github.com/decolua/9router) |
 | Custom provider | Any Anthropic-compatible API | — |
 
-Local providers need no API key. Flatt, OpenRouter, NanoGPT, LiteLLM and the local providers load their model list automatically.
+Local providers need no API key. Flatt, OpenRouter, NanoGPT, OpenCode, LiteLLM and the local providers load their model list automatically.
 
 ### Custom provider
 

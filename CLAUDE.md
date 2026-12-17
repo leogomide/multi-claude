@@ -57,6 +57,7 @@ src/
 │   ├── nanogpt.ts      # Integracao NanoGPT
 │   ├── ninerouter.ts   # Integracao 9Router
 │   ├── omniroute.ts    # Integracao OmniRoute
+│   ├── opencode.ts     # Integracao OpenCode (Zen e Go)
 │   ├── zai.ts          # Integracao Z.AI
 │   ├── custom.ts       # Integracao Provedor personalizado
 │   └── version-check.ts # Verificacao de atualizacoes
