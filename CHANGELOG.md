@@ -1,6 +1,10 @@
 ## Changelog
 
-### v2.6.1 (current)
+### v2.7.0 (current)
+
+- **feat:** new OpenCode Zen and OpenCode Go providers — the model list is fetched from the API (only the models served on the Anthropic Messages API, which Claude Code needs), with context window, output limit and pricing for each model; the key is validated when the provider is added
+
+### v2.6.1
 
 - **fix:** MiniMax M Plan no longer pins the effort level to max, which made Claude Code ignore `/effort` — the level chosen in Claude Code (default `high`) is now sent to MiniMax
 
